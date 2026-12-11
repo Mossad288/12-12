@@ -9,16 +9,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&family=Cinzel+Decorative:wght@700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-deep: #05020d;
-      --bg-mid: #14082b;
+      --bg-deep: #040312;
+      --bg-mid: #0d1130;
       --gold: #ffd700;
       --gold-bright: #fff7cc;
       --gold-soft: #ffe885;
       --champagne: #f6c453;
+      --blue-glow: #38bdf8;
+      --blue-soft: #bae6fd;
       --rose: #ff3b7f;
       --rose-light: #ff85b3;
-      --glass: rgba(18, 9, 36, 0.72);
-      --glass-border: rgba(255, 215, 0, 0.35);
+      --glass: rgba(11, 14, 38, 0.68);
+      --glass-border: rgba(125, 211, 252, 0.28);
     }
 
     * {
@@ -32,7 +34,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 25%, #1e0b3b 0%, #0b041c 50%, #030108 100%);
+      background: radial-gradient(circle at 50% 25%, #17103b 0%, #090821 52%, #02020a 100%);
       font-family: 'Cairo', sans-serif;
       color: #fff;
       user-select: none;
@@ -60,28 +62,28 @@
       justify-content: center;
       padding: 20px;
       text-align: center;
-      transition: opacity 1.5s ease, transform 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 1.6s ease, transform 1.8s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     #page-intro.fade-out {
       opacity: 0;
-      transform: scale(1.06);
+      transform: scale(1.05);
       pointer-events: none;
     }
 
     .aurora-orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(75px);
-      opacity: 0.45;
+      filter: blur(80px);
+      opacity: 0.4;
       pointer-events: none;
-      animation: floatOrb 9s ease-in-out infinite alternate;
+      animation: floatOrb 10s ease-in-out infinite alternate;
     }
 
     .orb-1 {
       width: 300px;
       height: 300px;
-      background: radial-gradient(circle, rgba(255, 215, 0, 0.45), transparent 70%);
+      background: radial-gradient(circle, rgba(255, 215, 0, 0.42), transparent 70%);
       top: 8%;
       right: 12%;
     }
@@ -89,7 +91,7 @@
     .orb-2 {
       width: 340px;
       height: 340px;
-      background: radial-gradient(circle, rgba(255, 59, 127, 0.42), transparent 70%);
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.35), transparent 70%);
       bottom: 10%;
       left: 10%;
       animation-delay: -4s;
@@ -100,7 +102,6 @@
       100% { transform: translate(22px, -28px) scale(1.15); }
     }
 
-    /* حاوية 12:12 الضخمة المتوهجة */
     .hero-1212-wrapper {
       position: relative;
       display: flex;
@@ -118,8 +119,8 @@
       border-radius: 50%;
       border: 1px dashed rgba(255, 226, 122, 0.42);
       box-shadow:
-        0 0 65px rgba(255, 215, 0, 0.2),
-        inset 0 0 38px rgba(255, 235, 160, 0.12);
+        0 0 65px rgba(255, 215, 0, 0.18),
+        inset 0 0 38px rgba(255, 235, 160, 0.1);
       animation: spinSlow 24s linear infinite;
       pointer-events: none;
     }
@@ -151,7 +152,7 @@
       width: 245px;
       height: 245px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 247, 204, 0.28);
+      border: 1px solid rgba(255, 247, 204, 0.25);
       animation: spinReverse 18s linear infinite;
       pointer-events: none;
     }
@@ -163,15 +164,15 @@
       background: conic-gradient(
         from 0deg,
         transparent 0deg,
-        rgba(255, 236, 153, 0.16) 18deg,
+        rgba(255, 236, 153, 0.15) 18deg,
         transparent 40deg,
-        rgba(255, 215, 0, 0.12) 85deg,
+        rgba(255, 215, 0, 0.11) 85deg,
         transparent 115deg,
-        rgba(255, 247, 204, 0.16) 165deg,
+        rgba(255, 247, 204, 0.15) 165deg,
         transparent 198deg,
-        rgba(255, 215, 0, 0.12) 250deg,
+        rgba(255, 215, 0, 0.11) 250deg,
         transparent 285deg,
-        rgba(255, 236, 153, 0.16) 330deg,
+        rgba(255, 236, 153, 0.15) 330deg,
         transparent 360deg
       );
       border-radius: 50%;
@@ -190,7 +191,6 @@
       to { transform: rotate(0deg); }
     }
 
-    /* لون ذهبي شامباني لؤلؤي نقي ومتناسق */
     .magic-1212 {
       position: relative;
       z-index: 3;
@@ -313,7 +313,7 @@
       color: rgba(255, 245, 225, 0.75);
     }
 
-    /* ================= الصفحة الثانية (تأثير الستارة البطيئة) ================= */
+    /* ================= الصفحة الثانية (تأثير الستارة الهادية) ================= */
     #page-curtain {
       position: fixed;
       top: 0;
@@ -326,12 +326,13 @@
       align-items: center;
       justify-content: center;
       padding: 18px;
+      /* خلفية شفافة وهادية عشان النجوم الزرقاء والذهبية تبان بتلمع ورا الكلام */
       background:
-        radial-gradient(circle at top center, rgba(255, 215, 0, 0.16), transparent 55%),
-        radial-gradient(circle at bottom center, rgba(255, 59, 127, 0.18), transparent 60%),
-        linear-gradient(180deg, rgba(16, 6, 34, 0.96) 0%, rgba(9, 3, 22, 0.94) 100%);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+        radial-gradient(circle at 50% 18%, rgba(56, 189, 248, 0.14), transparent 58%),
+        radial-gradient(circle at 50% 85%, rgba(255, 215, 0, 0.08), transparent 60%),
+        linear-gradient(180deg, rgba(6, 10, 28, 0.76) 0%, rgba(4, 7, 22, 0.72) 100%);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
       clip-path: inset(0 0 100% 0);
       transition: clip-path 3.6s cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
@@ -347,10 +348,10 @@
       top: 0;
       left: 0;
       width: 100%;
-      height: 5px;
+      height: 4px;
       z-index: 22;
-      background: linear-gradient(90deg, transparent, var(--gold), var(--rose), var(--gold), transparent);
-      box-shadow: 0 0 22px var(--gold), 0 0 35px var(--rose);
+      background: linear-gradient(90deg, transparent, var(--blue-glow), var(--gold), var(--blue-glow), transparent);
+      box-shadow: 0 0 20px var(--blue-glow), 0 0 28px var(--gold);
       opacity: 0;
       transform: translateY(0);
       transition: transform 3.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
@@ -371,13 +372,13 @@
       background: var(--glass);
       border: 1px solid var(--glass-border);
       border-radius: 28px;
-      padding: clamp(22px, 5vw, 40px);
+      padding: clamp(24px, 5vw, 42px);
       box-shadow:
-        0 25px 60px rgba(0, 0, 0, 0.7),
-        inset 0 0 35px rgba(255, 215, 0, 0.08);
+        0 20px 55px rgba(0, 0, 0, 0.65),
+        inset 0 0 30px rgba(56, 189, 248, 0.07);
       text-align: center;
       opacity: 0;
-      transform: translateY(-25px);
+      transform: translateY(-20px);
       transition: opacity 1.8s ease 1.4s, transform 1.8s ease 1.4s;
     }
 
@@ -390,7 +391,7 @@
       width: 5px;
     }
     .message-card::-webkit-scrollbar-thumb {
-      background: rgba(255, 215, 0, 0.35);
+      background: rgba(125, 211, 252, 0.3);
       border-radius: 10px;
     }
 
@@ -400,9 +401,9 @@
       gap: 8px;
       padding: 6px 18px;
       border-radius: 999px;
-      background: rgba(255, 215, 0, 0.12);
-      border: 1px solid rgba(255, 215, 0, 0.38);
-      color: var(--gold-soft);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(125, 211, 252, 0.32);
+      color: var(--blue-soft);
       font-family: 'Cinzel Decorative', serif;
       font-size: 0.95rem;
       letter-spacing: 2px;
@@ -412,46 +413,71 @@
     .card-heading {
       font-family: 'Aref Ruqaa', serif;
       font-size: clamp(1.7rem, 5vw, 2.35rem);
-      color: var(--gold);
+      color: var(--gold-bright);
       margin-bottom: 18px;
-      text-shadow: 0 0 18px rgba(255, 215, 0, 0.45);
+      text-shadow: 0 0 18px rgba(56, 189, 248, 0.4), 0 0 14px rgba(255, 215, 0, 0.35);
     }
 
     .divider {
       width: 150px;
       height: 2px;
-      margin: 0 auto 22px;
-      background: linear-gradient(90deg, transparent, var(--rose-light), var(--gold), var(--rose-light), transparent);
+      margin: 0 auto 24px;
+      background: linear-gradient(90deg, transparent, var(--blue-glow), var(--gold-soft), var(--blue-glow), transparent);
     }
 
     .love-letter {
       font-family: 'Amiri', serif;
-      font-size: clamp(1.22rem, 3.8vw, 1.52rem);
-      line-height: 2.05;
-      color: #fff7fa;
+      font-size: clamp(1.24rem, 3.8vw, 1.54rem);
+      line-height: 2.1;
+      color: #f8fbff;
       text-align: center;
       padding: 0 6px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+      min-height: 230px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
     }
 
-    .love-letter span.highlight {
+    /* حركة ظهور كل كلمة على الهادي */
+    .word-reveal {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(-8px);
+      filter: blur(4px);
+      transition: opacity 0.9s ease, transform 0.9s ease, filter 0.9s ease;
+    }
+
+    .word-reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    .word-reveal.highlight {
       color: var(--gold-soft);
       font-weight: 700;
+      text-shadow: 0 0 14px rgba(255, 215, 0, 0.35);
     }
 
     .heart-seal {
       display: inline-block;
-      font-size: 2.2rem;
-      margin-top: 16px;
-      animation: heartbeat 1.35s infinite;
-      filter: drop-shadow(0 0 14px rgba(255, 59, 127, 0.85));
+      font-size: 2.1rem;
+      margin-top: 18px;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity 1.2s ease, transform 1.2s ease;
+      filter: drop-shadow(0 0 14px rgba(255, 59, 127, 0.75));
+    }
+
+    .heart-seal.visible {
+      opacity: 1;
+      transform: scale(1);
+      animation: heartbeat 1.6s infinite;
     }
 
     @keyframes heartbeat {
       0%, 100% { transform: scale(1); }
-      20% { transform: scale(1.24); }
-      40% { transform: scale(1.06); }
-      60% { transform: scale(1.2); }
+      20% { transform: scale(1.2); }
+      40% { transform: scale(1.05); }
+      60% { transform: scale(1.16); }
     }
 
     .controls-bar {
@@ -460,17 +486,23 @@
       align-items: center;
       justify-content: center;
       gap: 12px;
-      margin-top: 24px;
+      margin-top: 22px;
+      opacity: 0;
+      transition: opacity 1.2s ease;
+    }
+
+    .controls-bar.visible {
+      opacity: 1;
     }
 
     .action-pill {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 215, 0, 0.35);
-      color: #fff;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      color: #eef8ff;
       font-family: 'Cairo', sans-serif;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 700;
-      padding: 10px 20px;
+      padding: 9px 20px;
       border-radius: 999px;
       cursor: pointer;
       display: inline-flex;
@@ -480,34 +512,9 @@
     }
 
     .action-pill:hover {
-      background: rgba(255, 59, 127, 0.28);
-      border-color: var(--rose-light);
+      background: rgba(56, 189, 248, 0.24);
+      border-color: var(--blue-soft);
       transform: translateY(-2px);
-    }
-
-    .music-bars {
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 3px;
-      height: 14px;
-    }
-
-    .music-bars span {
-      width: 3px;
-      height: 5px;
-      background: var(--gold);
-      border-radius: 2px;
-      transition: height 0.2s ease;
-    }
-
-    .music-bars.playing span:nth-child(1) { animation: eq 0.6s infinite alternate; }
-    .music-bars.playing span:nth-child(2) { animation: eq 0.45s infinite alternate 0.15s; }
-    .music-bars.playing span:nth-child(3) { animation: eq 0.7s infinite alternate 0.3s; }
-    .music-bars.playing span:nth-child(4) { animation: eq 0.5s infinite alternate 0.1s; }
-
-    @keyframes eq {
-      0% { height: 4px; }
-      100% { height: 15px; }
     }
   </style>
 </head>
@@ -518,7 +525,7 @@
     <source src="song.mp3" type="audio/mpeg" />
   </audio>
 
-  <!-- خلفيات الكانفاس للنجوم والشلال الضوئي والاحتفال -->
+  <!-- خلفيات الكانفاس للنجوم والشلال الضوئي والاحتفال الهادي -->
   <canvas id="sky-canvas"></canvas>
   <canvas id="celebration-canvas"></canvas>
 
@@ -553,22 +560,14 @@
       <h2 class="card-heading">إلى أغلى ما ليا في الدنيا ❤️</h2>
       <div class="divider"></div>
 
-      <p class="love-letter">
-        بمناسبه اليوم داا حبيت اعملك المفاجاه دي واقولك اني <span class="highlight">بحبك اكتر من اي حاجه وكل حاجه</span> وعايز اقول اني مهما شوفت غيرك ولو مبقتيش من نصيبي انا فعلاا هضايق موت ومش هعرف ابقي مع غيرك بس يعني الي عايز حاجه بياخدها ويحاول عشانها <span class="highlight">وانتي يتحاول عشانك العمر كلو عموما</span> ومهما اتغيرتي عليا عارف انو غصب عنك وعشان متعلقش بيكي بس لو عملتي العكس صدقيني الدنيا هتبقي احسن ويمكن نبقي سوا مين يعرف <span class="highlight">وربنا يخليكي ليا يستي واشوفك احلي واحده زي م انا شايفك دلوقتي يست البنات ❤️</span>
-      </p>
+      <!-- النص هيتكون وينزل كلمة بكلمة على الهادي -->
+      <p class="love-letter" id="love-letter-box"></p>
 
-      <div class="heart-seal">💖</div>
+      <div class="heart-seal" id="heart-seal">💖</div>
 
-      <div class="controls-bar">
-        <button class="action-pill" id="music-toggle-btn">
-          <div class="music-bars playing" id="music-bars">
-            <span></span><span></span><span></span><span></span>
-          </div>
-          <span id="music-label">الأغنية شغالة</span>
-        </button>
-
+      <div class="controls-bar" id="controls-bar">
         <button class="action-pill" id="celebrate-more-btn">
-          ✨ احتفال وقلوب زيادة
+          ✨ نجوم وقلوب هادية
         </button>
       </div>
     </div>
@@ -576,7 +575,7 @@
 
   <script>
     /* =====================================================================
-       1. كانفاس النجوم + الشهب + شلال النور والقلوب المتساقط من 12:12
+       1. كانفاس النجوم (بما فيها النجوم الزرقاء المتلألئة) + الشهب + شلال 12:12
        ===================================================================== */
     const skyCanvas = document.getElementById('sky-canvas');
     const skyCtx = skyCanvas.getContext('2d');
@@ -589,18 +588,32 @@
     const shootingStars = [];
     const cascadeParticles = [];
     let isIntroActive = true;
+    let isCalmMode = false;
 
     function initStars() {
       stars.length = 0;
-      const count = Math.min(200, Math.floor((w * h) / 6200));
+      const count = Math.min(220, Math.floor((w * h) / 5600));
       for (let i = 0; i < count; i++) {
+        // مزيج من الأزرق اللامع والذهبي الدافي والأبيض اللؤلؤي
+        const rand = Math.random();
+        let color = '#ffffff';
+        let isBlue = false;
+        if (rand > 0.58) {
+          color = Math.random() > 0.45 ? '#38bdf8' : '#7dd3fc';
+          isBlue = true;
+        } else if (rand > 0.35) {
+          color = '#ffd700';
+        }
+
         stars.push({
           x: Math.random() * w,
           y: Math.random() * h,
-          r: Math.random() * 1.9 + 0.4,
+          r: isBlue ? (Math.random() * 2.1 + 0.6) : (Math.random() * 1.7 + 0.4),
           alpha: Math.random(),
-          speed: (Math.random() * 0.02 + 0.005) * (Math.random() < 0.5 ? 1 : -1),
-          color: Math.random() > 0.75 ? '#ffd700' : (Math.random() > 0.55 ? '#fff6c7' : '#ffffff')
+          speed: (Math.random() * 0.016 + 0.004) * (Math.random() < 0.5 ? 1 : -1),
+          color,
+          isBlue,
+          twinkleCross: isBlue && Math.random() > 0.55
         });
       }
     }
@@ -609,14 +622,13 @@
       shootingStars.push({
         x: Math.random() * w * 0.85 + w * 0.1,
         y: Math.random() * h * 0.35,
-        len: Math.random() * 95 + 65,
-        speed: Math.random() * 9 + 7,
+        len: Math.random() * 90 + 60,
+        speed: Math.random() * 7 + 5,
         angle: Math.PI * 0.76,
-        alpha: 1
+        alpha: 0.85
       });
     }
 
-    // توليد شلال النجوم والقلوب والشرر الذهبي من تحت 12:12
     function spawnCascadeFrom1212() {
       if (!isIntroActive || !hero1212El) return;
       const rect = hero1212El.getBoundingClientRect();
@@ -624,14 +636,14 @@
 
       const types = ['spark', 'star', 'heart', 'orb'];
       const type = types[Math.floor(Math.random() * types.length)];
-      const colors = ['#ffd700', '#fff7cc', '#f6c453', '#ff85b3', '#ffffff'];
+      const colors = ['#ffd700', '#fff7cc', '#f6c453', '#7dd3fc', '#ffffff'];
 
       cascadeParticles.push({
         x: rect.left + Math.random() * rect.width,
         y: rect.bottom - 14 + (Math.random() * 10 - 5),
-        vx: (Math.random() - 0.5) * 1.3,
-        vy: Math.random() * 1.9 + 1.1,
-        size: type === 'heart' ? (Math.random() * 6 + 6) : (Math.random() * 3.5 + 1.8),
+        vx: (Math.random() - 0.5) * 1.2,
+        vy: Math.random() * 1.8 + 1.0,
+        size: type === 'heart' ? (Math.random() * 5.5 + 5.5) : (Math.random() * 3.2 + 1.6),
         alpha: 1,
         decay: Math.random() * 0.007 + 0.004,
         wobble: Math.random() * Math.PI * 2,
@@ -650,7 +662,7 @@
       ctx.globalAlpha = Math.max(0, alpha);
       ctx.fillStyle = color;
       ctx.shadowColor = color;
-      ctx.shadowBlur = 10;
+      ctx.shadowBlur = 8;
       ctx.beginPath();
       const s = size * 0.5;
       ctx.moveTo(0, s * 0.4);
@@ -672,8 +684,8 @@
       ctx.shadowBlur = 12;
       ctx.beginPath();
       for (let i = 0; i < 4; i++) {
-        ctx.lineTo(0, -size * 1.6);
-        ctx.lineTo(size * 0.38, -size * 0.38);
+        ctx.lineTo(0, -size * 1.7);
+        ctx.lineTo(size * 0.35, -size * 0.35);
         ctx.rotate(Math.PI / 2);
       }
       ctx.closePath();
@@ -687,18 +699,24 @@
       for (const s of stars) {
         s.alpha += s.speed;
         if (s.alpha >= 1 || s.alpha <= 0.15) s.speed *= -1;
-        skyCtx.save();
-        skyCtx.globalAlpha = Math.max(0.1, Math.min(1, s.alpha));
-        skyCtx.fillStyle = s.color;
-        skyCtx.shadowColor = s.color;
-        skyCtx.shadowBlur = s.r * 4;
-        skyCtx.beginPath();
-        skyCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        skyCtx.fill();
-        skyCtx.restore();
+        const currentAlpha = Math.max(0.1, Math.min(1, s.alpha));
+
+        if (s.twinkleCross && currentAlpha > 0.55) {
+          drawSparkStar(skyCtx, s.x, s.y, s.r * 1.4, s.color, currentAlpha, 0);
+        } else {
+          skyCtx.save();
+          skyCtx.globalAlpha = currentAlpha;
+          skyCtx.fillStyle = s.color;
+          skyCtx.shadowColor = s.color;
+          skyCtx.shadowBlur = s.isBlue ? s.r * 6 : s.r * 4;
+          skyCtx.beginPath();
+          skyCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          skyCtx.fill();
+          skyCtx.restore();
+        }
       }
 
-      if (isIntroActive && Math.random() < 0.72) {
+      if (isIntroActive && Math.random() < 0.7) {
         spawnCascadeFrom1212();
       }
 
@@ -732,7 +750,8 @@
         }
       }
 
-      if (Math.random() < 0.015) spawnShootingStar();
+      // شهب هادية في الخلفية
+      if (Math.random() < (isCalmMode ? 0.008 : 0.014)) spawnShootingStar();
 
       for (let i = shootingStars.length - 1; i >= 0; i--) {
         const st = shootingStars[i];
@@ -740,11 +759,11 @@
         const endY = st.y + Math.sin(st.angle) * st.len;
 
         const grad = skyCtx.createLinearGradient(st.x, st.y, endX, endY);
-        grad.addColorStop(0, `rgba(255, 240, 170, ${st.alpha})`);
+        grad.addColorStop(0, `rgba(186, 230, 253, ${st.alpha})`);
         grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
 
         skyCtx.strokeStyle = grad;
-        skyCtx.lineWidth = 2.2;
+        skyCtx.lineWidth = 2;
         skyCtx.beginPath();
         skyCtx.moveTo(st.x, st.y);
         skyCtx.lineTo(endX, endY);
@@ -752,7 +771,7 @@
 
         st.x += Math.cos(st.angle) * st.speed;
         st.y += Math.sin(st.angle) * st.speed;
-        st.alpha -= 0.016;
+        st.alpha -= 0.014;
 
         if (st.alpha <= 0) shootingStars.splice(i, 1);
       }
@@ -764,7 +783,7 @@
     animateSky();
 
     /* =====================================================================
-       2. كانفاس الاحتفال (قلوب طائرة + كونفيتي ذهبي ووردي)
+       2. كانفاس القلوب والنجوم الهادية في الخلفية
        ===================================================================== */
     const celebCanvas = document.getElementById('celebration-canvas');
     const celebCtx = celebCanvas.getContext('2d');
@@ -773,40 +792,41 @@
 
     const particles = [];
 
-    function createBurst(x, y, count = 45) {
-      const colors = ['#ff3b7f', '#ff85b3', '#ffd700', '#fff099', '#ffffff'];
+    function createGentleBurst(x, y, count = 24) {
+      const colors = ['#7dd3fc', '#38bdf8', '#ffd700', '#ff85b3', '#ffffff'];
       for (let i = 0; i < count; i++) {
         const angle = Math.random() * Math.PI * 2;
-        const velocity = Math.random() * 5.5 + 1.8;
+        const velocity = Math.random() * 2.8 + 0.9;
         particles.push({
           x,
           y,
           vx: Math.cos(angle) * velocity,
-          vy: Math.sin(angle) * velocity - 1.5,
-          size: Math.random() * 8 + 5,
+          vy: Math.sin(angle) * velocity - 0.8,
+          size: Math.random() * 6 + 4,
           color: colors[Math.floor(Math.random() * colors.length)],
-          alpha: 1,
-          decay: Math.random() * 0.012 + 0.007,
-          type: Math.random() > 0.35 ? 'heart' : 'sparkle',
+          alpha: 0.85,
+          decay: Math.random() * 0.008 + 0.005,
+          type: Math.random() > 0.45 ? 'star' : 'heart',
           rotation: Math.random() * Math.PI * 2,
-          rotSpeed: (Math.random() - 0.5) * 0.08
+          rotSpeed: (Math.random() - 0.5) * 0.04
         });
       }
     }
 
-    function spawnFloatingHeart() {
+    function spawnCalmAmbientParticle() {
+      const isStar = Math.random() > 0.45;
       particles.push({
         x: Math.random() * w,
-        y: h + 20,
-        vx: (Math.random() - 0.5) * 1.2,
-        vy: -(Math.random() * 1.8 + 1.1),
-        size: Math.random() * 9 + 7,
-        color: Math.random() > 0.4 ? '#ff4d8d' : '#ffd700',
-        alpha: 0.85,
-        decay: 0.0032,
-        type: 'heart',
+        y: h + 15,
+        vx: (Math.random() - 0.5) * 0.6,
+        vy: -(Math.random() * 0.9 + 0.45),
+        size: isStar ? (Math.random() * 4.5 + 3) : (Math.random() * 6.5 + 5),
+        color: isStar ? (Math.random() > 0.35 ? '#38bdf8' : '#7dd3fc') : (Math.random() > 0.5 ? '#ff85b3' : '#ffd700'),
+        alpha: 0.65,
+        decay: 0.0022,
+        type: isStar ? 'star' : 'heart',
         rotation: (Math.random() - 0.5) * 0.4,
-        rotSpeed: (Math.random() - 0.5) * 0.02
+        rotSpeed: (Math.random() - 0.5) * 0.015
       });
     }
 
@@ -815,15 +835,15 @@
     function animateCelebration() {
       celebCtx.clearRect(0, 0, w, h);
 
-      if (celebrationActive && Math.random() < 0.22) {
-        spawnFloatingHeart();
+      // معدل هادي جداً ولطيف في الخلفية
+      if (celebrationActive && Math.random() < 0.065) {
+        spawnCalmAmbientParticle();
       }
 
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         p.x += p.vx;
         p.y += p.vy;
-        if (p.type === 'sparkle') p.vy += 0.06;
         p.rotation += p.rotSpeed;
         p.alpha -= p.decay;
 
@@ -835,13 +855,7 @@
         if (p.type === 'heart') {
           drawMiniHeart(celebCtx, p.x, p.y, p.size, p.color, p.alpha, p.rotation);
         } else {
-          celebCtx.save();
-          celebCtx.translate(p.x, p.y);
-          celebCtx.rotate(p.rotation);
-          celebCtx.globalAlpha = Math.max(0, p.alpha);
-          celebCtx.fillStyle = p.color;
-          celebCtx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
-          celebCtx.restore();
+          drawSparkStar(celebCtx, p.x, p.y, p.size, p.color, p.alpha, p.rotation);
         }
       }
 
@@ -857,69 +871,98 @@
     });
 
     /* =====================================================================
-       3. الانتقال بين الصفحتين ونزول الستارة وتشغيل الأغنية
+       3. تجهيز الكلام عشان ينزل على الهادي كلمة بكلمة بعد نزول الستارة
+       ===================================================================== */
+    const letterSegments = [
+      { text: 'بمناسبه اليوم داا حبيت اعملك المفاجاه دي واقولك اني ', highlight: false },
+      { text: 'بحبك اكتر من اي حاجه وكل حاجه', highlight: true },
+      { text: ' وعايز اقول اني مهما شوفت غيرك ولو مبقتيش من نصيبي انا فعلاا هضايق موت ومش هعرف ابقي مع غيرك بس يعني الي عايز حاجه بياخدها ويحاول عشانها ', highlight: false },
+      { text: 'وانتي يتحاول عشانك العمر كلو عموما', highlight: true },
+      { text: ' ومهما اتغيرتي عليا عارف انو غصب عنك وعشان متعلقش بيكي بس لو عملتي العكس صدقيني الدنيا هتبقي احسن ويمكن نبقي سوا مين يعرف ', highlight: false },
+      { text: 'وربنا يخليكي ليا يستي واشوفك احلي واحده زي م انا شايفك دلوقتي يست البنات ❤️', highlight: true }
+    ];
+
+    const letterBox = document.getElementById('love-letter-box');
+    const wordElements = [];
+
+    function prepareLetterWords() {
+      letterBox.innerHTML = '';
+      wordElements.length = 0;
+
+      letterSegments.forEach(seg => {
+        const words = seg.text.split(' ');
+        words.forEach((word, idx) => {
+          if (!word) return;
+          const span = document.createElement('span');
+          span.textContent = word;
+          span.className = 'word-reveal' + (seg.highlight ? ' highlight' : '');
+          letterBox.appendChild(span);
+          wordElements.push(span);
+
+          if (idx < words.length - 1 || seg.text.endsWith(' ')) {
+            letterBox.appendChild(document.createTextNode(' '));
+          }
+        });
+      });
+    }
+
+    prepareLetterWords();
+
+    function revealLetterSlowly() {
+      let index = 0;
+      const interval = setInterval(() => {
+        if (index < wordElements.length) {
+          wordElements[index].classList.add('visible');
+          index++;
+        } else {
+          clearInterval(interval);
+          document.getElementById('heart-seal').classList.add('visible');
+          setTimeout(() => {
+            document.getElementById('controls-bar').classList.add('visible');
+          }, 500);
+        }
+      }, 155); // سرعة هادية ورومانسية لكل كلمة
+    }
+
+    /* =====================================================================
+       4. الانتقال بين الصفحتين ونزول الستارة وتشغيل الأغنية تلقائياً
        ===================================================================== */
     const openBtn = document.getElementById('open-curtain-btn');
     const pageIntro = document.getElementById('page-intro');
     const pageCurtain = document.getElementById('page-curtain');
     const curtainHem = document.getElementById('curtain-hem');
     const bgMusic = document.getElementById('bg-music');
-    const musicToggleBtn = document.getElementById('music-toggle-btn');
-    const musicBars = document.getElementById('music-bars');
-    const musicLabel = document.getElementById('music-label');
     const celebrateMoreBtn = document.getElementById('celebrate-more-btn');
-
-    let isPlaying = false;
-
-    function updateMusicUI(playing) {
-      isPlaying = playing;
-      if (playing) {
-        musicBars.classList.add('playing');
-        musicLabel.textContent = 'الأغنية شغالة';
-      } else {
-        musicBars.classList.remove('playing');
-        musicLabel.textContent = 'تشغيل الأغنية';
-      }
-    }
 
     openBtn.addEventListener('click', () => {
       bgMusic.volume = 0.85;
-      bgMusic.play()
-        .then(() => updateMusicUI(true))
-        .catch(() => updateMusicUI(false));
+      bgMusic.play().catch(() => {});
 
       pageIntro.classList.add('fade-out');
-      setTimeout(() => { isIntroActive = false; }, 1400);
+      setTimeout(() => {
+        isIntroActive = false;
+        isCalmMode = true;
+      }, 1400);
 
       curtainHem.classList.add('dropping');
       pageCurtain.classList.add('open');
 
       celebrationActive = true;
-      createBurst(w * 0.5, h * 0.35, 65);
-      setTimeout(() => createBurst(w * 0.25, h * 0.45, 45), 900);
-      setTimeout(() => createBurst(w * 0.75, h * 0.45, 45), 1600);
-    });
 
-    musicToggleBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (isPlaying) {
-        bgMusic.pause();
-        updateMusicUI(false);
-      } else {
-        bgMusic.play().then(() => updateMusicUI(true));
-      }
+      // يبدأ نزول الكلام على الهادي بعد ما الستارة تستقر
+      setTimeout(() => {
+        revealLetterSlowly();
+      }, 2400);
     });
 
     celebrateMoreBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      createBurst(w * 0.5, h * 0.4, 75);
-      createBurst(w * 0.2, h * 0.55, 45);
-      createBurst(w * 0.8, h * 0.55, 45);
+      createGentleBurst(w * 0.5, h * 0.35, 28);
     });
 
     document.addEventListener('click', (e) => {
-      if (e.target.closest('button')) return;
-      createBurst(e.clientX, e.clientY, 26);
+      if (e.target.closest('button') || !celebrationActive) return;
+      createGentleBurst(e.clientX, e.clientY, 14);
     });
   </script>
 </body>
